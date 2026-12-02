@@ -205,9 +205,15 @@ const structuredData = {
           </div>
         </div>
 
-        <script is:inline src="https://f.convertkit.com/ckjs/ck.5.js"></script>
         <section class="canvas article-subscribe mt-16" aria-label="Newsletter subscription">
+          <script
+            is:inline
+            async
+            data-uid="d38c7b7e53"
+            src="https://paolo-ragudo.kit.com/d38c7b7e53/index.js"
+          ></script>
           <form
+            hidden
             action="https://app.kit.com/forms/10263897/subscriptions"
             class="seva-form formkit-form"
             method="post"
@@ -397,13 +403,14 @@ const structuredData = {
   <style>
     .article-subscribe {
       grid-area: subscribe;
-      max-width: var(--layout-content);
+      max-width: var(--article-body-width, var(--layout-content));
       margin-right: auto;
       margin-left: auto;
     }
 
-    .article-subscribe .formkit-form {
+    .article-subscribe :global(.formkit-form) {
       width: 100%;
+      max-width: none;
       margin: 0;
       overflow: hidden;
       border: 1px solid var(--border);
@@ -411,40 +418,40 @@ const structuredData = {
       background: var(--card);
     }
 
-    .article-subscribe [data-style="full"] {
+    .article-subscribe :global([data-style="full"]) {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.75fr);
     }
 
-    .article-subscribe .formkit-column {
+    .article-subscribe :global(.formkit-column) {
       box-sizing: border-box;
       padding: 2rem;
     }
 
-    .article-subscribe .formkit-column:first-child {
+    .article-subscribe :global(.formkit-column:first-child) {
       background: var(--muted);
     }
 
-    .article-subscribe .formkit-header h2 {
+    .article-subscribe :global(.formkit-header h2) {
       margin: 0;
       color: var(--foreground);
       font-size: 1.25rem;
       line-height: 1.25;
     }
 
-    .article-subscribe .formkit-subheader p {
+    .article-subscribe :global(.formkit-subheader p) {
       margin: 0.5rem 0 0;
       color: var(--muted-foreground);
       font-size: 0.9375rem;
       line-height: 1.5;
     }
 
-    .article-subscribe .formkit-fields {
+    .article-subscribe :global(.formkit-fields) {
       display: grid;
       gap: 0.75rem;
     }
 
-    .article-subscribe .formkit-input {
+    .article-subscribe :global(.formkit-input) {
       box-sizing: border-box;
       width: 100%;
       min-height: 2.75rem;
@@ -455,7 +462,7 @@ const structuredData = {
       color: var(--foreground);
     }
 
-    .article-subscribe .formkit-submit {
+    .article-subscribe :global(.formkit-submit) {
       min-height: 2.75rem;
       border: 0;
       border-radius: 1.5rem;
@@ -466,29 +473,82 @@ const structuredData = {
       cursor: pointer;
     }
 
-    .article-subscribe .formkit-guarantee p {
+    .article-subscribe :global(.formkit-guarantee p) {
       margin: 0.75rem 0 0;
       color: var(--muted-foreground);
       font-size: 0.8125rem;
       text-align: center;
     }
 
-    .article-subscribe .formkit-spinner {
+    .article-subscribe :global(.formkit-spinner) {
       display: none;
     }
 
-    .article-subscribe .formkit-alert {
+    .article-subscribe :global(.formkit-alert) {
       margin: 0 0 0.75rem;
       padding: 0;
       list-style: none;
     }
 
+    :global(:root[data-theme="dark"]) .article-subscribe :global(.formkit-form) {
+      border-color: var(--border) !important;
+      border-width: 1px !important;
+      border-radius: 6px !important;
+      background-color: #101012 !important;
+      box-shadow: none !important;
+    }
+
+    :global(:root[data-theme="dark"]) .article-subscribe :global(.formkit-column:first-child) {
+      background-color: #000 !important;
+      background-image: url("/newsletter_form_bg_dark_mode.jpg") !important;
+      background-position: center !important;
+      background-size: cover !important;
+    }
+
+    :global(:root[data-theme="dark"]) .article-subscribe :global(.formkit-background) {
+      background-image: url("/newsletter_form_bg_dark_mode.jpg") !important;
+      background-position: center !important;
+      background-size: cover !important;
+      opacity: 0.88 !important;
+    }
+
+    :global(:root[data-theme="dark"]) .article-subscribe :global(.formkit-column:not(:first-child)) {
+      background-color: #101012 !important;
+    }
+
+    :global(:root[data-theme="dark"]) .article-subscribe :global(.formkit-header),
+    :global(:root[data-theme="dark"]) .article-subscribe :global(.formkit-subheader),
+    :global(:root[data-theme="dark"]) .article-subscribe :global(.formkit-guarantee) {
+      color: #fff !important;
+    }
+
+    :global(:root[data-theme="dark"]) .article-subscribe :global(.formkit-header h2) {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    :global(:root[data-theme="dark"]) .article-subscribe :global(.formkit-input) {
+      min-height: 3.125rem;
+      border-color: #292929 !important;
+      border-radius: 6px !important;
+      background: #fff !important;
+      color: #333 !important;
+    }
+
+    :global(:root[data-theme="dark"]) .article-subscribe :global(.formkit-submit) {
+      min-height: 3.125rem;
+      border-radius: 24px !important;
+      background: #d3b730 !important;
+      color: #fff !important;
+      font-weight: 700 !important;
+    }
+
     @media (max-width: 640px) {
-      .article-subscribe [data-style="full"] {
+      .article-subscribe :global([data-style="full"]) {
         grid-template-columns: minmax(0, 1fr);
       }
 
-      .article-subscribe .formkit-column {
+      .article-subscribe :global(.formkit-column) {
         padding: 1.5rem;
       }
     }
