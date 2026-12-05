@@ -1,0 +1,71 @@
+---
+title: Learning Azure Blob Storage
+excerpt: Start of Project 5 in the 20 Backend Projects Roadmap
+date: 2026-12-05
+
+project: "Markdown Note-taking App"
+projectUrl: "https://github.com/p-ragudo/backend-projects"
+series: "20 Backend Projects Roadmap"
+seriesUrl: "https://roadmap.sh/backend/project-ideas"
+studyTime: "1hr"
+
+author:
+    name: "Paolo Ragudo"
+    role: "Software Engineer and Writer"
+---
+
+After learning about the basics of file uploads in REST APIs in my previous study logs [here](https://paoloragudo.com/blog/logs/uploading-files-in-dotnet/) and [here](https://paoloragudo.com/blog/logs/basic-file-upload/), I thought it was time to start reading up on Azure Blob Storage.
+
+For this project, I wanted to take the opportunity to learn about using Azure Blob Storage for file uploads and integrate it for this project. My main goal is to build technical and practical skills on cloud providers such as AWS and Azure, and this is a great opportunity to start getting into it.
+
+---
+
+## What I've learned today
+
+I first started today's study session by reading an [Introduction to Blob (object) Storage](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction) in MS Learn.
+
+<div class="mb-8" />
+
+Here's a quick summary of what I've learned:
+
+- It's an object storage for the cloud for storing massive amounts of unstructured data
+- Applications can access it via HTTP or HTTPS, and also via SSH File Transfer Protocol (SFTP) and Network File System (NFS) 3.0 protocol.
+- It has client libraries available for .NET, Java, Python, Go, and more.
+- A storage follows this structure:
+  - **The storage account** - the namespace in which all the containers and blob will exist under, and uses that name for the URI.
+  - **Containers** - they act similar to a directory, which will contain files or objects or *blobs*.
+  - **Blobs** - lives inside a container — which are the actual files — and has three types: block blobs; append blobs; page blobs.
+
+I will not go in detail into the specifics. If you want more detailed descriptions, read the Introduction to Blob Storage documentation mentioned above.
+
+## How does it fit into the Markdown Note-Taking App Project?
+
+One of the requirements of the project is to allow file uploads of .md (and .mdx) files through a RESTful API. Part of the challenge is learning how that works in a RESTful setup.
+
+For this project, I wanted to take this opportunity to learn both file uploads in C# and .NET, and Azure Blob Storage, as it brings me closer to my goal of becoming a backend and cloud engineer.
+
+## Azure Storage Account setup
+
+![image of azure storage account details](./storage_account.png)
+
+After reading up on some documentation, I setup a free storage account in Azure, included in the always free resources offerings. 
+
+Though it has some limitations, this basic setup will do just fine, especially if I'm learning on a budget. I don't want to receive an invoice on a Tuesday morning, asking me about my incurred fees, though I'm on the student plan.
+
+## What's the next step for the next study session?
+
+In my [previous study session](https://paoloragudo.com/blog/logs/basic-file-upload/), I setup a simple file upload, but the files are saved within the application directory. 
+
+The next step would be connecting the POST upload endpoint to the Azure Blob Storage via HTTPS. After that, I would setup naming conventions such as using UUIDs to avoid name collisions, access and security rules within the blob storage, and file type and size limits on the upload endpoint. That should cover the basic requirements of the project.
+
+---
+
+That's it for today's logs.
+
+<div class="mb-16" />
+
+**Sources:**
+
+https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction
+https://learn.microsoft.com/en-us/rest/api/storageservices/blob-service-rest-api
+https://www.youtube.com/watch?v=F1zPUMG_XjY
