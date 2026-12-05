@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import { getCollection, render } from "astro:content";
+import ArticleNewsletterSignup from "@/components/ArticleNewsletterSignup.astro";
 import Callout from "@/components/mdx/Callout.astro";
 import LocalIcon from "@/components/LocalIcon.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
@@ -168,6 +169,8 @@ const structuredData = {
         <div class="prose canvas mt-12">
           <Content components={mdxComponents} />
         </div>
+
+        <ArticleNewsletterSignup />
 
         {(newer || older) && (
           <footer class="canvas article-navigation mt-16 border-t border-border pt-8">
